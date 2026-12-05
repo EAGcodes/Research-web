@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fieldnote — Research Questionnaire</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Fieldnote home"><span class="brand-mark">F</span><span>fieldnote<span class="brand-dot">.</span></span></a>
+      <div class="top-actions">
+        <span class="local-status"><i></i> Saved locally</span>
+        <button class="quiet-btn" id="savedToggle">Saved files <span id="savedCount">0</span></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div class="eyebrow">RESEARCH WORKSPACE <span> / </span> QUESTIONNAIRE BUILDER</div>
+        <h1>Ask better<br><em>questions.</em></h1>
+        <p>Build your questionnaire, share the screen with respondents, and keep every submission organized.</p>
+      </section>
+
+      <div class="workspace">
+        <aside class="sidebar">
+          <div class="side-label">WORKSPACE</div>
+          <button class="nav-item active" data-view="builder"><span class="nav-icon">✎</span> Questionnaire <span class="nav-arrow">↗</span></button>
+          <button class="nav-item" data-view="respond"><span class="nav-icon">◎</span> Student view</button>
+          <button class="nav-item" data-view="saved"><span class="nav-icon">▤</span> Saved files <span class="nav-count" id="sideCount">0</span></button>
+          <div class="sidebar-note">
+            <div class="note-line"></div>
+            <strong>Keep it simple.</strong>
+            <p>Questions and responses stay on this device unless you download them.</p>
+          </div>
+        </aside>
+
+        <section class="content">
+          <div class="view" id="builderView">
+            <div class="section-heading">
+              <div><div class="eyebrow">01 — SETUP</div><h2>Your questionnaire</h2></div>
+              <span class="question-total" id="questionTotal">0 questions</span>
+            </div>
+            <div class="study-meta">
+              <label for="studyTitle">Research title</label>
+              <input id="studyTitle" type="text" placeholder="e.g. AI and education" maxlength="140">
+              <label for="studyIntro">Short introduction <span>optional</span></label>
+              <textarea id="studyIntro" rows="2" placeholder="Explain the purpose of your research…"></textarea>
+            </div>
+            <div id="questionList" class="question-list"></div>
+            <button class="add-question" id="addQuestion"><span>＋</span> Add a question <small>Q#</small></button>
+            <div class="builder-footer">
+              <span id="builderHint">Add your first question to begin.</span>
+              <button class="primary-btn" id="goRespond">Preview questionnaire <span>→</span></button>
+            </div>
+          </div>
+
+          <div class="view hidden" id="respondView">
+            <div class="section-heading">
+              <div><div class="eyebrow">02 — RESPOND</div><h2>Student view</h2></div>
+              <button class="text-btn" id="backBuilder">← Edit questions</button>
+            </div>
+            <div class="respond-card">
+              <div class="respond-head"><span class="respond-tag">RESEARCH FORM</span><span id="respondProgress">0 QUESTIONS</span></div>
+              <h3 id="respondTitle">Untitled research</h3>
+              <p id="respondIntro" class="respond-intro"></p>
+              <form id="responseForm">
+                <div id="respondQuestions"></div>
+                <div class="respond-bottom">
+                  <label for="respondentName">Respondent ID <span>optional</span></label>
+                  <input id="respondentName" type="text" placeholder="e.g. Participant 01">
+                  <button class="primary-btn save-response" type="submit">Save response <span>→</span></button>
+                  <p class="privacy-note">Your response is saved in this browser's saved files.</p>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="view hidden" id="savedView">
+            <div class="section-heading">
+              <div><div class="eyebrow">03 — ARCHIVE</div><h2>Saved files</h2></div>
+              <button class="text-btn" id="exportAll">All responses · Word ↓</button>
+            </div>
+            <div class="archive-summary"><span>LOCAL ARCHIVE</span><strong id="archiveTotal">0 files</strong></div>
+            <div id="savedList" class="saved-list"></div>
+            <div class="archive-foot">Files are stored locally in this browser. Download them regularly if you need a separate backup.</div>
+          </div>
+        </section>
+      </div>
+      <footer><span>EAGX / RESEARCH TOOLS</span><span>© EAGX — Made for research.</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
